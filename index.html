@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Método Gráfico de Programación Lineal</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="styles.css">
+  
+  <script>
+    (function() {
+      if (typeof Promise === 'undefined') {
+        var script = document.createElement('script');
+        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/core-js/3.29.1/minified.js';
+        document.head.appendChild(script);
+      }
+    })();
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="bg-gray-50">
+  <div class="container mx-auto px-4 py-8 max-w-6xl">
+    <h1 class="text-3xl font-bold text-center mb-8">Método Gráfico de Programación Lineal</h1>
+    
+    <div class="desktop-layout flex flex-col md:flex-row gap-8">
+
+      <div class="input-column w-full md:w-2/5 bg-white p-6 rounded-lg shadow-md">
+        <h2 class="text-xl font-semibold mb-4">Datos del Problema</h2>
+        
+        <div class="input-group">
+          <label class="block text-gray-700 mb-2" for="objective">Objetivo:</label>
+          <select id="objective" class="w-full p-2 border rounded">
+            <option value="max">Maximizar</option>
+            <option value="min">Minimizar</option>
+          </select>
+        </div>
+        
+        <div class="input-group">
+          <label class="block text-gray-700 mb-2">Función objetivo:</label>
+          <div class="flex items-center gap-2">
+            <span class="text-gray-700">Z = </span>
+            <input type="number" id="coef-x1" class="coefficient-input p-2 border rounded" placeholder="0" value="15">
+            <span class="text-gray-700 text-sm">x₁ </span>
+            <span class="text-gray-700">+ </span>
+            <input type="number" id="coef-x2" class="coefficient-input p-2 border rounded" placeholder="0" value="30">
+            <span class="text-gray-700">x₂</span>
+          </div>
+        </div>
+        
+        <div class="input-group">
+          <label class="block text-gray-700 mb-2">Restricciones:</label>
+          <div id="restrictions-container">
+          </div>
+          
+          <div class="flex mt-4 gap-2">
+            <button id="adicionar-restriccion" class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded flex items-center">
+              <i class="fas fa-plus mr-2"></i> Agregar restricción
+            </button>
+            <button id="eliminar-restriccion" class="bg-gray-500 hover:bg-gray-600 text-white py-2 px-4 rounded flex items-center">
+              <i class="fas fa-trash mr-2"></i> Limpiar todo
+            </button>
+          </div>
+        </div>
+        
+        <button id="solve-button" class="mt-6 w-full bg-green-600 hover:bg-green-700 text-white py-3 px-4 rounded-lg font-semibold text-lg flex items-center justify-center">
+          <i class="fas fa-calculator mr-2"></i> Graficar y Resolver
+        </button>
+
+        <div class="boton-modal">
+         <label for="btn-modal">
+            INTEGRANTES
+          </label>
+        </div>
+
+        <input type="checkbox" id="btn-modal">
+        <div class="container-modal">
+          <div class="content-modal">
+            <h2>INTEGRANTES</h2>
+              <div class="integrante">
+                <label for="lb-modal">MAMANI LLANQUICHOQUE JHON LALO <br>222049448</label>
+              </div>
+              <div class="integrante">
+                <label for="lb-modal">AGUAYO QUIROZ LUIS MIGUEL <br>218000405</label>
+              </div>
+              <div class="integrante">
+                <label for="lb-modal">OSINAGA BLANCO ALEXANDER <br>223043631</label>
+              </div>
+              <div class="btn-cerrar">
+                 <label for="btn-modal">Cerrar</label>
+              </div>
+          </div>
+          <label for="btn-modal" class="cerrar-modal"></label>
+        </div>
+      </div>
+      
+      <div class="results-column w-full md:w-3/5 bg-white p-6 rounded-lg shadow-md">
+        <h2 class="text-xl font-semibold mb-4">Resultados</h2>
+        
+        <div class="chart-container mb-6">
+          <canvas id="graph-canvas"></canvas>
+        </div>
+
+        <div id="results-table-container">
+          <h3 class="text-lg font-semibold mb-2">Evaluación de vértices</h3>
+          <div class="overflow-x-auto">
+            <table class="table-results">
+              <thead>
+                <tr>
+                  <th>Vértice #</th>
+                  <th>x₁</th>
+                  <th>x₂</th>
+                  <th>Z</th>
+                </tr>
+              </thead>
+              <tbody id="results-body">
+                
+              </tbody>
+            </table>
+          </div>
+        </div>
+        
+        <div id="optimal-solution" class="mt-6 p-4 bg-green-100 rounded-lg hidden">
+          <h3 class="text-lg font-semibold text-green-800">Solución Óptima</h3>
+          <p id="optimal-text" class="text-green-800 mt-2"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script src="script.js"></script>
+</body>
+</html>
+
